@@ -20,11 +20,11 @@
 ./scripts/build.sh
 ```
 
-此腳本使用本機 Docker 的 Android SDK 34 + JDK 17，執行 `./gradlew test assembleRelease`。首次建置需網路下載編譯相依套件；App 使用不需要網路。自動建立私密 `.signing/` keystore 及簽章設定，均不應公開或提交。請私下安全備份整個 `.signing/`，後續更新版本必須沿用同一把金鑰。
+此腳本使用本機 Docker 的 Android SDK 34 + JDK 17，執行 `./gradlew test assembleRelease`。首次建置需網路下載編譯相依套件；App 使用不需要網路。必須已有私密 `.signing/` keystore 及簽章設定；建置不會產生替代金鑰，缺失即中止。兩者均不應公開或提交。請私下安全備份整個 `.signing/`，後續更新版本必須沿用同一把金鑰。
 
-輸出：`app/build/outputs/apk/release/PhotoMark-v1.0.apk`。
+輸出：`app/build/outputs/apk/release/PhotoMark-v1.1.apk`。
 
-APK 檢查：在相同 Docker 環境執行 `python3 scripts/verify-apk.py`。單元測試報告位於 `app/build/reports/tests/`。驗收結果與限制見 `DELIVERY.md`。
+APK 檢查：在相同 Docker 環境執行 `python3 scripts/verify-apk.py`。單元測試報告位於 `app/build/reports/tests/`。v1.1 驗收結果與限制見 `DELIVERY-v1.1.md`；v1.0 歷史報告見 `DELIVERY.md`。
 
 ## 實作範圍及限制
 
@@ -33,3 +33,10 @@ APK 檢查：在相同 Docker 環境執行 `python3 scripts/verify-apk.py`。單
 - 分享照片只包含平面影像，不帶可編輯圖層或來源 EXIF／GPS。暫存照片在應用程式私有空間，清除 App 資料或解除安裝會移除。
 - 文字採系統字型；圈號支援至 50，之後使用 `(51)` 等數字標籤。
 - 馬賽克與高斯模糊只處理實際塗抹範圍，輸出時合併為平面影像。
+
+## v1.1 更新
+
+- Android 13 以上使用系統相片選擇器，切換「相簿」即可找「螢幕截圖／Screenshots」。Android 10–12 或系統相片選擇器不可用時，依序退回相簿選取與文件選取，不要求額外權限。
+- 工具、文字、筆刷採原生向量圖示與膠囊選中狀態；圓形色票帶選中外框與勾選記號，提供色名無障礙描述。
+- 頂部提供返回、重設視角、復原、重做、存檔、分享。子功能列可以橫向滑動；橫向畫面工具區與畫布並排。
+- `bash scripts/test-device.sh` 執行 Android 14 原生測試；`python3 scripts/ui-smoke-v11.py` 在隔離模擬器執行 v1.0 覆蓋升級、截圖相簿選取及 Release 編輯煙霧測試。舊 `scripts/ui-smoke.py` 僅供 v1.0 歷史重現。

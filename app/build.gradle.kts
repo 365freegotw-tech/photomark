@@ -4,7 +4,7 @@ val signing = Properties().apply { load(rootProject.file(".signing/release.prope
 android {
     namespace = "com.photomark.app"
     compileSdk = 34
-    defaultConfig { applicationId = "com.photomark.app"; minSdk = 29; targetSdk = 34; versionCode = 1; versionName = "1.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig { applicationId = "com.photomark.app"; minSdk = 29; targetSdk = 34; versionCode = 2; versionName = "1.1"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     signingConfigs { create("release") { storeFile = rootProject.file(".signing/photomark-release.jks"); storePassword = signing.getProperty("storePassword"); keyAlias = "photomark"; keyPassword = signing.getProperty("keyPassword") } }
     buildTypes { getByName("release") { isMinifyEnabled = false; signingConfig = signingConfigs.getByName("release") } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
